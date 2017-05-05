@@ -76,3 +76,28 @@ Number Solar_Boiler_KWH  "Virtuele opbrengst [%.1f KWH]"  	(gHistory)	{mqtt="<[k
 
 Number Solar_Boiler_Chart_Period		"Chart Period"
 ```
+
+default.sitemap:
+
+```
+Text item=Solar_Boiler_CD icon="wind" valuecolor=[Solar_Boiler_Ph=="0"="lightgray",Solar_Boiler_Ph>0="green"] {
+			Frame {
+				Text item=Solar_Boiler_CU_Max valuecolor=[>25="orange",>15="green",>5="orange",<=5="blue"]
+				Text item=Solar_Boiler_CU_Min valuecolor=[>25="orange",>15="green",>5="orange",<=5="blue"]
+				Text item=Solar_Boiler_TC
+				Text item=Solar_Boiler_CU
+				Text item=Solar_Boiler_CD
+				Text item=Solar_Boiler_P1
+				Text item=Solar_Boiler_P1S
+				Text item=Solar_Boiler_LS
+				Text item=Solar_Boiler_Ph
+				Text item=Solar_Boiler_KWH
+			}
+			Frame {
+				Switch item=Solar_Boiler_Chart_Period label="Chart Period" mappings=[0="Hour", 1="Day", 2="Week"]
+				Chart item=Solar_Boiler_Chart period=h refresh=6000 visibility=[Solar_Boiler_Chart_Period==0, Solar_Boiler_Chart_Period=="Uninitialized"]
+				Chart item=Solar_Boiler_Chart period=D refresh=30000 visibility=[Solar_Boiler_Chart_Period==1]
+				Chart item=Solar_Boiler_Chart period=W refresh=30000 visibility=[Solar_Boiler_Chart_Period==2]
+			}
+		}
+```
